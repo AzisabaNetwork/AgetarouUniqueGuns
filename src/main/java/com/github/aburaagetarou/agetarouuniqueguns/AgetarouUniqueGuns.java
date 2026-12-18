@@ -6,6 +6,7 @@ import co.aikar.commands.MessageType;
 import co.aikar.commands.PaperCommandManager;
 import com.github.aburaagetarou.agetarouuniqueguns.listeners.CSListeners;
 import com.github.aburaagetarou.agetarouuniqueguns.weapons.*;
+import com.github.aburaagetarou.agetarouuniqueguns.weapons.common.ProximityFuze;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -78,6 +79,7 @@ public final class AgetarouUniqueGuns extends JavaPlugin {
 
 		getServer().getPluginManager().registerEvents(new UniversalWeaponSystem(this), this);
 		getServer().getPluginManager().registerEvents(new WeaponsSPMode(this), this);
+		getServer().getPluginManager().registerEvents(new ProximityFuze(), this);
 
 		// タイマー開始
 		EPT_Jager.initTimer();

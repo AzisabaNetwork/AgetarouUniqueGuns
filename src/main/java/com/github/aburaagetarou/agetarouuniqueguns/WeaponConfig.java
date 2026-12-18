@@ -1,5 +1,6 @@
 package com.github.aburaagetarou.agetarouuniqueguns;
 
+import com.github.aburaagetarou.agetarouuniqueguns.weapons.common.CustomSpecManager;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -73,6 +74,9 @@ public class WeaponConfig {
 				// オリジナル武器の設定が存在する場合
 				if(config.getString(key + ".Original") != null) {
 					copyTargets.add(key);
+				}
+				if(config.isConfigurationSection(key + "." + CustomSpecManager.CUSTOM_SPEC_KEY)) {
+					CustomSpecManager.loadCustomSpec(config.getConfigurationSection(key + "." + CustomSpecManager.CUSTOM_SPEC_KEY), key);
 				}
 				weaponConfigs.put(key, config.getConfigurationSection(key));
 			}
